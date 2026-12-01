@@ -142,9 +142,11 @@ async function createSolanaPaymentHeader(
     payerKeypair.publicKey,
   );
 
+  // Program-owned vaults can receive USDC through a token account.
   const recipientTokenAccount = await getAssociatedTokenAddress(
     USDC_MINT_MAINNET,
     recipientPubkey,
+    true,
   );
 
   // Check if payer has a USDC account
